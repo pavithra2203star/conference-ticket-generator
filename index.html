@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Conf — Ticket Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SECTION 1: FORM PAGE -->
+  <section id="formSection">
+
+    <header class="site-header">
+      <div class="logo">
+        <div class="logo-mark">◈</div>
+        <span>Coding Conf</span>
+      </div>
+      <h1>Your Journey to the<br />Conference Starts Here</h1>
+      <p>Secure your spot at next year's biggest coding conference.</p>
+    </header>
+
+    <div class="form-card">
+
+      <label class="field-label">Upload Avatar</label>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="avatarInput" accept="image/png, image/jpeg" />
+        <div id="uploadDefault">
+          <div class="upload-icon">🖼️</div>
+          <p class="upload-text"><strong>Click to upload</strong> or drag and drop</p>
+        </div>
+        <div id="uploadPreviewState" style="display:none;">
+          <img id="uploadPreview" class="upload-preview-img" src="" alt="Avatar preview" />
+          <p class="upload-text">Image uploaded! Click to change.</p>
+        </div>
+      </div>
+      <p class="upload-error" id="uploadError"></p>
+      <p class="upload-hint">ℹ️ Upload your photo (JPG or PNG, max 500KB)</p>
+
+      <div class="field">
+        <label class="field-label" for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="e.g. Jane Appleseed" />
+        <p class="field-error" id="nameError"></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="email">Email Address</label>
+        <input type="email" id="email" placeholder="example@email.com" />
+        <p class="field-error" id="emailError"></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="github">GitHub Username</label>
+        <input type="text" id="github" placeholder="@yourusername" />
+        <p class="field-error" id="githubError"></p>
+      </div>
+
+      <button class="btn-generate" id="generateBtn">Generate My Ticket →</button>
+
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 2: TICKET PAGE -->
+  <section id="ticketSection">
+
+    <header class="site-header">
+      <div class="logo">
+        <div class="logo-mark">◈</div>
+        <span>Coding conference </span>
+      </div>
+      <h2>Congrats, <em id="ticketFirstName"></em>!<br />Your ticket is ready.</h2>
+      <p>We've emailed your ticket to <strong id="successEmail"></strong> and will
+      send updates in the run up to the event.</p>
+    </header>
+
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="ticket-conf">
+          <div class="ticket-conf-mark">◈</div>
+          <span class="ticket-conf-name">Coding Conf</span>
+        </div>
+        <p class="ticket-date">📍 Jan 31, 2026 / Austin, TX</p>
+        <div class="ticket-attendee">
+          <div id="ticketAvatarSlot"></div>
+          <div class="attendee-info">
+            <p class="attendee-name" id="ticketName"></p>
+            <p class="attendee-github" id="ticketGithub"></p>
+          </div>
+        </div>
+      </div>
+      <div class="ticket-stub">
+        <span class="ticket-number" id="ticketNumber"></span>
+      </div>
+    </div>
+
+    <button class="btn-reset" id="resetBtn">← Generate another ticket</button>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

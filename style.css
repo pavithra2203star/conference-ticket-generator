@@ -1,0 +1,379 @@
+:root {
+  --bg:       #0d0f1c;
+  --surface:  #161929;
+  --border:   rgba(255,255,255,0.1);
+  --accent:   #f57c43;
+  --text:     #f4f0eb;
+  --muted:    #8b8fa8;
+  --error:    #f87171;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 8%,  rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px   1px   at 85% 14%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px   2px   at 60% 45%, rgba(245,124,67,0.5),  transparent),
+    radial-gradient(1px   1px   at 90% 78%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px   1px   at 20% 55%, rgba(255,255,255,0.4), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#formSection,
+#ticketSection {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 80px;
+  min-height: 100vh;
+}
+
+#ticketSection { display: none; }
+
+/* Header */
+.site-header {
+  text-align: center;
+  margin-bottom: 36px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 32px;
+}
+
+.logo-mark {
+  width: 30px; height: 30px;
+  background: var(--accent);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.site-header h1,
+.site-header h2 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(130deg, #fff 40%, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.site-header h2 em {
+  font-style: normal;
+  -webkit-text-fill-color: var(--accent);
+}
+
+.site-header p {
+  color: var(--muted);
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.site-header p strong { color: #ccc; }
+
+/* Form card */
+.form-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* Upload zone */
+.upload-zone {
+  position: relative;
+  border: 2px dashed rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 6px;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--accent);
+  background: rgba(245,124,67,0.05);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-icon { font-size: 24px; margin-bottom: 10px; }
+
+.upload-text {
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.upload-text strong { color: var(--accent); }
+
+.upload-preview-img {
+  width: 56px; height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  margin: 0 auto 10px;
+}
+
+.upload-hint {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.upload-error {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  color: var(--error);
+  min-height: 16px;
+  margin-bottom: 4px;
+}
+
+/* Fields */
+.field { margin-bottom: 18px; }
+
+.field-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input::placeholder { color: rgba(255,255,255,0.2); }
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,124,67,0.18);
+}
+
+.field input.invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(248,113,113,0.12);
+}
+
+.field-error {
+  margin-top: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.73rem;
+  color: var(--error);
+  min-height: 18px;
+}
+
+/* Generate button */
+.btn-generate {
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  background: var(--accent);
+  color: #0d0f1c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-generate:hover {
+  background: #fb923c;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(245,124,67,0.3);
+}
+
+/* Ticket */
+.ticket {
+  width: 100%;
+  max-width: 520px;
+  background: #13152a;
+  border: 1px solid rgba(245,124,67,0.2);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.ticket::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent 5%, var(--accent) 35%, #fb923c 65%, transparent 95%);
+}
+
+.ticket-main {
+  flex: 1;
+  padding: 28px;
+  border-right: 2px dashed rgba(255,255,255,0.08);
+}
+
+.ticket-conf {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+
+.ticket-conf-mark {
+  width: 24px; height: 24px;
+  background: var(--accent);
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+.ticket-conf-name { font-size: 1.15rem; font-weight: 800; }
+
+.ticket-date {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.ticket-attendee {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticket-avatar-img {
+  width: 48px; height: 48px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.ticket-avatar-fallback {
+  width: 48px; height: 48px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #252845, #1a1d35);
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.attendee-name { font-weight: 700; font-size: 0.98rem; margin-bottom: 2px; }
+
+.attendee-github {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.ticket-stub {
+  width: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket-number {
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Reset button */
+.btn-reset {
+  margin-top: 28px;
+  padding: 10px 28px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Fade-up animation for ticket */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#ticketSection.visible {
+  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .ticket { flex-direction: column; }
+  .ticket-main { border-right: none; border-bottom: 2px dashed rgba(255,255,255,0.08); }
+  .ticket-stub { width: 100%; padding: 14px 20px; justify-content: flex-start; }
+  .ticket-number { writing-mode: horizontal-tb; transform: none; }
+}
