@@ -53,4 +53,3 @@ A modern and interactive web application that allows users to generate personali
 
 ---
 
-## 📂 Project Structure
